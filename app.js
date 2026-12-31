@@ -349,11 +349,12 @@ document.querySelectorAll('[data-audio-target]').forEach(b=>{
     keep(['research.jpg','logo-final','teaser','billboard']);
   }
   if(f==='counterpoint'){
-    drop(['round1','round2','poster-1','poster-2','poster-3']);
+    drop(['logoiter','finallogo','round1','round2','final.jpg','f4.jpg','f5.jpg','f6.jpg','poster-1','poster-2','poster-3']);
     rm(document.getElementById('car2'));
-    document.querySelectorAll('img[src*="counterpoint/fig/"]').forEach(function(im){
-      var s=im.getAttribute('src');if(/_t\.jpg$/.test(s))return;
-      im.setAttribute('src',s.replace('counterpoint/fig/','counterpoint/fig/m/'));im.loading='lazy';
+    var anchor=media()[0];
+    ['logos','finals'].forEach(function(n){
+      var im=document.createElement('img');im.className='a';im.alt='Counterpoint';im.loading='lazy';
+      im.src='./counterpoint/fig/m/'+n+'.png';st.insertBefore(im,anchor||null);
     });
   }
   if(f==='ethics'){
