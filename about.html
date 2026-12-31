@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>About — Jennifer Alexander · REDESIGN</title><link rel="stylesheet" href="styles.css"><script src="app.js" defer></script></head>
+<body class="ab-page"><div class="blur-field"><i></i><i></i><i></i></div><div class="grain"></div>
+<div class="frame"><b></b><b></b><b></b><b></b></div>
+<header class="site-head">
+  <nav><a href="index.html">home</a><a href="work.html">work</a></nav>
+  <a class="mark" href="index.html">Jennifer Alexander</a>
+  <nav class="r"><a href="about.html" class=on>about</a><a href="archive.html">archive</a><a href="mailto:alexander.j.i@wustl.edu">contact</a></nav>
+  <button class="menu-btn" type="button">menu</button>
+</header>
+<div class="sheet"><a href="index.html">home</a><a href="work.html">work</a><a href="about.html" class=on>about</a><a href="archive.html">archive</a><a href="mailto:alexander.j.i@wustl.edu">contact</a></div><main class="ab-wrap">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="abgrain" x="-4%" y="-25%" width="108%" height="150%"><feGaussianBlur in="SourceGraphic" stdDeviation="3.2" result="b"/><feTurbulence type="fractalNoise" baseFrequency="1.15" numOctaves="2" seed="4" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 11 -4.4" result="na"/><feComposite in="b" in2="na" operator="in" result="g"/><feComponentTransfer in="b" result="soft"><feFuncA type="linear" slope=".3"/></feComponentTransfer><feMerge><feMergeNode in="soft"/><feMergeNode in="g"/></feMerge></filter></svg>
+<section class="ab" id="ab">
+<div class="ab-vid" id="abv"><canvas id="abc" width="1722" height="929"></canvas></div>
+<div class="ab-ph" id="abph"><img src="./About/portrait.png" alt="Jennifer Alexander"></div>
+<h1 class="ab-name" id="abn">Jennifer Alexander</h1>
+<p class="ab-p" id="abp">When asked what I do I usually say I&rsquo;m a senior studying graphic design in St. Louis who focuses on motion, web design, editorial design and branding. But if I were honest I think too much, listen to music, connect dots, experiment, but mostly survive. I&rsquo;m really just a person trying to shape peoples understanding of society and potentially give them a new perspective.</p>
+<div class="ab-song"><b>I try, I try, I try about a million times</b><span class="r"><i>Mood song</i><i>Circles &nbsp; Sunandmoon</i></span></div>
+<div class="ab-touch"><b>Get in touch</b><a href="mailto:jennyimanialexander@gmail.com">jennyimanialexander@gmail.com</a><a href="https://www.linkedin.com/in/jennifer-alexander-creative" target="_blank" rel="noopener">www.linkedin.com/in/jennifer-alexander-creative</a></div>
+</section>
+
+</main>
+<script>(function(){
+var E='cubic-bezier(.22,1,.36,1)',n=document.getElementById('abn'),p=document.getElementById('abp'),ph=document.getElementById('abph');
+function split(el,by,base,spread,dur){var t=el.textContent;el.innerHTML=(by==='w'?t.split(' '):t.split('')).map(function(c){return c===' '?' ':'<span class="u">'+c+'</span>'}).join(by==='w'?' ':'');[].forEach.call(el.querySelectorAll('.u'),function(u,i){u.animate([{opacity:0,filter:'blur(14px)'},{opacity:1,filter:'blur(0)'}],{duration:dur,delay:base+(by==='w'?i*28:Math.random()*spread),easing:'ease-out',fill:'backwards'})})}
+split(n,'c',900,900,1000);split(p,'w',1700,0,800);
+ph.animate([{filter:'blur(34px) contrast(1.5) brightness(1.15)',opacity:.55},{filter:'blur(0) contrast(1) brightness(1)',opacity:1}],{duration:2600,delay:200,easing:'cubic-bezier(.4,0,.2,1)',fill:'backwards'});
+[].forEach.call(document.querySelectorAll('.ab-song,.ab-touch'),function(el,i){el.animate([{opacity:0,transform:'translateY(18px)'},{opacity:1,transform:'none'}],{duration:1100,delay:2200+i*200,easing:E,fill:'backwards'})});
+var ab=document.getElementById('ab'),v=document.getElementById('abv');
+v.animate([{opacity:0},{opacity:1}],{duration:2400,delay:400,fill:'backwards'});
+var cv=document.getElementById('abc'),cx=cv.getContext('2d'),N=15,imgs=[],loaded=0,p=0,target=0,last=0,SPEED=4.4,idle=0,moved=false;
+function draw(){var i=Math.floor(p),f=p-i;cx.clearRect(0,0,cv.width,cv.height);if(imgs[i]&&imgs[i].complete){cx.globalAlpha=1;cx.drawImage(imgs[i],0,0,cv.width,cv.height)}if(f>0&&i+1<N&&imgs[i+1]&&imgs[i+1].complete){cx.globalAlpha=f;cx.drawImage(imgs[i+1],0,0,cv.width,cv.height);cx.globalAlpha=1}}
+function tick(t){var dt=Math.min(.05,(t-last)/1000);last=t;if(p!==target){var d=SPEED*dt;p=Math.abs(target-p)<=d?target:p+(target>p?d:-d);draw()}requestAnimationFrame(tick)}
+for(var k=0;k<N;k++){(function(k){var im=new Image();im.onload=function(){loaded++;if(k===0||loaded===N)draw();if(loaded===N){setTimeout(function(){target=14},300)}};im.src='./About/pat/f'+(k<10?'0':'')+k+'.jpg';imgs[k]=im})(k)}
+requestAnimationFrame(function(t){last=t;tick(t)});
+setTimeout(function(){var P=document.getElementById('abp'),G=P.cloneNode(true);G.id='abpg';G.className='ab-p ab-pg';G.setAttribute('aria-hidden','true');P.parentNode.insertBefore(G,P.nextSibling);[P,G].forEach(function(el){var us=[].slice.call(el.querySelectorAll('.u')),b=us.findIndex(function(u){return u.textContent==='But'});us.forEach(function(u,i){if(b>-1&&i<b)u.classList.add('k');u.style.transitionDelay=(Math.max(0,i-b)*12)+'ms'})});P.classList.add('rd');G.classList.add('rd');P.addEventListener('mouseenter',function(){P.classList.add('on');G.classList.add('on')});P.addEventListener('mouseleave',function(){P.classList.remove('on');G.classList.remove('on')})},4300);
+})();</script></body></html>
