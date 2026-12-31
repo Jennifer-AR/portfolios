@@ -1008,6 +1008,23 @@ body.rv .board .stage>img.a,body.rv .board .stage>video.a{clip-path:none!importa
 /* work page: let the cursor-following pattern canvas (z-index -1) show through the body */
 body.wk-page{background:transparent}
 
+/* ---- dark mode (desktop only) ---- */
+.themesw{display:inline-flex;align-items:center;gap:14px;margin-left:6px}
+.themesw button{display:block;width:18px;height:18px;padding:0;opacity:.38;transition:opacity .3s;color:var(--ink)}
+.themesw button.on{opacity:1}
+.themesw svg{width:18px;height:18px;display:block;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:900px){.themesw{display:none}}
+@media(min-width:901px){
+html.dark{--bg:#0c0c0c;--ink:#efede8;--dim:#b8b3a9;--faint:#7f7a70;--line:rgba(239,237,232,.28);--line-soft:rgba(239,237,232,.12);--glass:rgba(12,12,12,.7);color-scheme:dark}
+html.dark body,html.dark body.cp,html.dark body.ofp,html.dark body.spp,html.dark body.wk-page,html.dark body.board-page{--bg:#0c0c0c;background:#0c0c0c}
+html.dark body.wk-page{background:transparent}
+html.dark body.spp .board,html.dark body.ofp .board{background:#0c0c0c}
+html.dark #hs-bg{filter:invert(1)}
+html.dark .board img.mul,html.dark .fx-car .cs>img,html.dark .infobar{mix-blend-mode:normal}
+html.dark .fx-car .stk img{background:#0c0c0c}
+html.dark .site-head{background:transparent}
+html.dark .board img.mul,html.dark .board img.a{border-radius:0}
+}
 /* ---- mobile ---- */
 body.hs-page .wk{display:none}
 .ax-row .go,.ax-backb,.ax-nextb{display:none}

@@ -362,3 +362,20 @@ document.querySelectorAll('[data-audio-target]').forEach(b=>{
     rm(document.getElementById('car'));
   }
 })();
+
+/* DARK MODE toggle (desktop) */
+(function(){
+  var h=document.documentElement,k='ja-theme';
+  function get(){try{return localStorage.getItem(k)}catch(e){return null}}
+  function set(d){h.classList.toggle('dark',d);try{localStorage.setItem(k,d?'dark':'light')}catch(e){}
+    document.querySelectorAll('.themesw button').forEach(function(b){b.classList.toggle('on',(b.dataset.m==='dark')===d)})}
+  if(get()==='dark')h.classList.add('dark');
+  function mk(){
+    var nav=document.querySelector('.site-head nav.r');if(!nav||nav.querySelector('.themesw'))return;
+    var w=document.createElement('span');w.className='themesw';
+    w.innerHTML='<button type="button" data-m="light" aria-label="Light mode"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button><button type="button" data-m="dark" aria-label="Dark mode"><svg viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></button>';
+    w.addEventListener('click',function(e){var b=e.target.closest('button');if(b)set(b.dataset.m==='dark')});
+    nav.appendChild(w);set(h.classList.contains('dark'));
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mk);else mk();
+})();
