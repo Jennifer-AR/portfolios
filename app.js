@@ -257,7 +257,7 @@ document.querySelectorAll('[data-audio-target]').forEach(b=>{
   if(window.matchMedia&&(matchMedia('(prefers-reduced-motion:reduce)').matches||!matchMedia('(hover:hover) and (pointer:fine)').matches))return;
   var FR=[10,11,13,14,18,20,25,28],imgs=[],ready=0;   /* calm open-circle frames (file idx = Desktop number - 76) */
   var cv=document.createElement('canvas');cv.id='hs-bg';
-  cv.style.cssText='position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;filter:blur(1.1px);opacity:0;transition:opacity 1.6s ease';
+  cv.style.cssText='position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;filter:blur(.3px);opacity:0;transition:opacity 1.6s ease';
   document.body.appendChild(cv);
   var cx=cv.getContext('2d'),W=0,H=0,S=1,out,od,data=[],noise;   /* S = css px per dither cell */
   function size(){W=Math.ceil(innerWidth/S);H=Math.ceil(innerHeight/S);cv.width=W;cv.height=H;out=cx.createImageData(W,H);od=out.data;
@@ -272,7 +272,7 @@ document.querySelectorAll('[data-audio-target]').forEach(b=>{
       ox.imageSmoothingEnabled=true;ox.imageSmoothingQuality='high';ox.fillStyle='#fff';ox.fillRect(0,0,W,H);ox.drawImage(sc,0,0,W,H);
       var d;try{d=ox.getImageData(0,0,W,H).data}catch(err){console.warn('home background: cannot read pattern pixels (open the site over http/https, not file://)',err);data[k]=null;return}
       var a=new Float32Array(W*H);
-      for(var i=0;i<a.length;i++){var l=(d[i*4]*.3+d[i*4+1]*.59+d[i*4+2]*.11)/255;a[i]=Math.max(0,Math.min(1,(.99-l)/.55))}
+      for(var i=0;i<a.length;i++){var l=(d[i*4]*.3+d[i*4+1]*.59+d[i*4+2]*.11)/255;a[i]=Math.max(0,Math.min(1,(.99-l)/.42))}
       data[k]=a})
   }
   FR.forEach(function(f,k){var im=new Image();im.onload=function(){ready++;if(ready===FR.length){prep();cv.style.opacity=1;console.log('home background ready')}};im.src='./intro/f'+(f<10?'0':'')+f+'.webp';imgs[k]=im});
@@ -299,11 +299,11 @@ document.querySelectorAll('[data-audio-target]').forEach(b=>{
       for(var j=0;j<rip.length;j++){var q=rip[j],age=(now-q.t)/1000,dx2=x-q.x,dy2=y-q.y,R=30+age*190,wd=60+age*70;if(Math.abs(dx2)*S>R+wd||Math.abs(dy2)*S>R+wd)continue;var rr=Math.sqrt(dx2*dx2+dy2*dy2)*S,
         e=Math.max(0,1-Math.abs(rr-R)/wd)*Math.max(0,1-age/2.6);m+=e*1.1}
       var v=a[p]*Math.min(1,m);   /* pattern line darkness x ripple strength */
-      var on=v*1.25>noise[(p+sh)%n]&&v>.015;   /* dither: probability of a dot = strength */
-      var o=p*4;if(on){od[o]=118;od[o+1]=121;od[o+2]=126;od[o+3]=Math.min(255,60+v*170)   /* grey grain */}else{od[o+3]=0}
+      var on=v*.78>noise[(p+sh)%n]&&v>.02;   /* never fully solid: grey comes from a mix of dark specks and white gaps */   /* dither: probability of a dot = strength */
+      var o=p*4;if(on){od[o]=40;od[o+1]=42;od[o+2]=46;od[o+3]=225   /* fine dark specks -> reads as grey grain */}else{od[o+3]=0}
     }
     cx.putImageData(out,0,0);
-    cx.fillStyle='#767980';
+    cx.fillStyle='#2a2c30';
     dots.forEach(function(d){d.x+=d.vx;d.y+=d.vy;if(d.x<0||d.x>1)d.vx*=-1;if(d.y<0||d.y>1)d.vy*=-1;cx.globalAlpha=d.a;cx.fillRect(Math.round(d.x*W),Math.round(d.y*H),1,1)});cx.globalAlpha=1;
   }
   requestAnimationFrame(tick);
