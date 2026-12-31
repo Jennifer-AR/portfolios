@@ -319,3 +319,39 @@ document.querySelectorAll('[data-audio-target]').forEach(b=>{
     sec.querySelectorAll('p.fx-t').forEach(function(p,i){if(i>0){p.remove();return}p.textContent=first(p.textContent)});
   });
 })();
+
+/* CASE STUDIES on phones: media filter, labels, lighter images */
+(function(){
+  if(!document.body.classList.contains('board-page')||innerWidth>700)return;
+  var f=(location.pathname.split('/').pop()||'').replace('.html','');
+  var st=document.querySelector('.board .stage');if(!st)return;
+  var ib=document.querySelector('.infobar');if(ib)ib.remove();
+  function rm(e){if(e&&e.parentNode)e.parentNode.removeChild(e)}
+  function media(){return [].slice.call(st.querySelectorAll(':scope>img,:scope>video'))}
+  function src(e){return decodeURI(e.getAttribute('src')||'')}
+  function drop(arr){media().forEach(function(e){var s=src(e);if(arr.some(function(k){return s.indexOf(k)>-1}))rm(e)})}
+  function keep(arr){media().forEach(function(e){var s=src(e);if(!arr.some(function(k){return s.indexOf(k)>-1}))rm(e)})}
+  if(f==='going-dark'){keep(['gugg.jpg','c2.jpg','motio-poster','final.jpg','Final Going Dark'])}
+  if(f==='phase'){
+    drop(['sitemap','story','ideation-1','ideation-2']);
+    var pc=st.querySelector('.pc');
+    if(pc){var l=document.createElement('div');l.className='a ulabel';l.textContent='User persona';st.insertBefore(l,pc)}
+  }
+  if(f==='overthefence'){drop(['wire1','wire2','spreads'])}
+  if(f==='staticpulse'){
+    var v1=document.getElementById('logoV');rm(v1);
+    keep(['research.jpg','logo-final','teaser','billboard']);
+  }
+  if(f==='counterpoint'){
+    drop(['logoiter','round1','round2','poster-1','poster-2','poster-3']);
+    document.querySelectorAll('.fx-car2 .side').forEach(rm);
+    document.querySelectorAll('img[src*="counterpoint/fig/"]').forEach(function(im){
+      var s=im.getAttribute('src');if(/_t\.jpg$/.test(s))return;
+      im.setAttribute('src',s.replace('counterpoint/fig/','counterpoint/fig/m/'));im.loading='lazy';
+    });
+  }
+  if(f==='ethics'){
+    media().filter(function(e){return e.tagName==='IMG'}).forEach(rm);
+    rm(document.getElementById('car'));
+  }
+})();

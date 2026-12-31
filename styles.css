@@ -1117,8 +1117,6 @@ body.hs-page .wk{display:none}
   .board .fx-row .fr-th{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
   .board .fx-row .th{opacity:1}
   .board .fr-cap{justify-content:center;gap:10px;text-align:center}
-  .infobar{position:static;transform:none;width:auto;max-width:none;margin:10px 22px 40px;bottom:auto;mix-blend-mode:normal;text-align:center}
-  .infobar .r1{justify-content:center;gap:16px}
-  .infobar .bar{display:none}
-  .infobar .r2{white-space:normal}
+  .infobar{display:none!important}
+  .board .stage>.ulabel{font-size:13px;letter-spacing:.14em;text-transform:uppercase;text-align:center;margin-bottom:-14px;width:100%!important}
 }
