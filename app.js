@@ -257,7 +257,7 @@ document.querySelectorAll('[data-audio-target]').forEach(b=>{
   if(window.matchMedia&&(matchMedia('(prefers-reduced-motion:reduce)').matches||!matchMedia('(hover:hover) and (pointer:fine)').matches))return;
   var FR=[10,11,13,14,18,20,25,28],imgs=[],ready=0;   /* calm open-circle frames (file idx = Desktop number - 76) */
   var cv=document.createElement('canvas');cv.id='hs-bg';
-  cv.style.cssText='position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;image-rendering:pixelated;opacity:0;transition:opacity 1.6s ease';
+  cv.style.cssText='position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;filter:blur(.7px);opacity:0;transition:opacity 1.6s ease';
   document.body.appendChild(cv);
   var cx=cv.getContext('2d'),W=0,H=0,S=2,out,od,data=[],noise;   /* S = css px per dither cell */
   function size(){W=Math.ceil(innerWidth/S);H=Math.ceil(innerHeight/S);cv.width=W;cv.height=H;out=cx.createImageData(W,H);od=out.data;
@@ -267,10 +267,12 @@ document.querySelectorAll('[data-audio-target]').forEach(b=>{
     var oc=document.createElement('canvas');oc.width=W;oc.height=H;var ox=oc.getContext('2d');
     FR.forEach(function(f,k){var im=imgs[k];if(!im||!im.naturalWidth){data[k]=null;return}
       var s=Math.max(W/im.naturalWidth,H/im.naturalHeight)*1.25,w=im.naturalWidth*s,h=im.naturalHeight*s;
-      ox.fillStyle='#fff';ox.fillRect(0,0,W,H);ox.drawImage(im,(W-w)/2,(H-h)/2,w,h);
+      var sw=Math.ceil(W/4),sh=Math.ceil(H/4),sc=document.createElement('canvas');sc.width=sw;sc.height=sh;var sx=sc.getContext('2d');
+      sx.fillStyle='#fff';sx.fillRect(0,0,sw,sh);sx.drawImage(im,(sw-w/4)/2,(sh-h/4)/2,w/4,h/4);   /* shrink then enlarge = soft, diffused pattern */
+      ox.imageSmoothingEnabled=true;ox.imageSmoothingQuality='high';ox.fillStyle='#fff';ox.fillRect(0,0,W,H);ox.drawImage(sc,0,0,W,H);
       var d;try{d=ox.getImageData(0,0,W,H).data}catch(err){console.warn('home background: cannot read pattern pixels (open the site over http/https, not file://)',err);data[k]=null;return}
       var a=new Float32Array(W*H);
-      for(var i=0;i<a.length;i++){var l=(d[i*4]*.3+d[i*4+1]*.59+d[i*4+2]*.11)/255;a[i]=Math.max(0,Math.min(1,(.985-l)/.28))}
+      for(var i=0;i<a.length;i++){var l=(d[i*4]*.3+d[i*4+1]*.59+d[i*4+2]*.11)/255;a[i]=Math.max(0,Math.min(1,(.99-l)/.55))}
       data[k]=a})
   }
   FR.forEach(function(f,k){var im=new Image();im.onload=function(){ready++;if(ready===FR.length){prep();cv.style.opacity=1;console.log('home background ready')}};im.src='./intro/f'+(f<10?'0':'')+f+'.webp';imgs[k]=im});
@@ -289,7 +291,7 @@ document.querySelectorAll('[data-audio-target]').forEach(b=>{
     if(now-last<33||document.hidden)return;last=now;
     var a=data[fr]||data[0];if(!a)return;
     for(var i=0;i<rip.length;i++)if(now-rip[i].t>2600){rip.splice(i,1);i--}
-    var k0=have?1:0,n=W*H,p=0;
+    var k0=have?1:0,n=W*H,p=0,sh=(Math.floor(now/60)*977)%n;   /* noise slides slowly so the grain shimmers and flows */
     for(var y=0;y<H;y++)for(var x=0;x<W;x++,p++){
       if(a[p]<.02){od[p*4+3]=0;continue}   /* nothing to draw where the pattern is blank */
       var m=0;
@@ -297,8 +299,8 @@ document.querySelectorAll('[data-audio-target]').forEach(b=>{
       for(var j=0;j<rip.length;j++){var q=rip[j],age=(now-q.t)/1000,dx2=x-q.x,dy2=y-q.y,R=30+age*190,wd=60+age*70;if(Math.abs(dx2)*S>R+wd||Math.abs(dy2)*S>R+wd)continue;var rr=Math.sqrt(dx2*dx2+dy2*dy2)*S,
         e=Math.max(0,1-Math.abs(rr-R)/wd)*Math.max(0,1-age/2.6);m+=e*1.1}
       var v=a[p]*Math.min(1,m);   /* pattern line darkness x ripple strength */
-      var on=v*1.1>noise[p]&&v>.02;   /* dither: probability of a dot = strength */
-      var o=p*4;if(on){od[o]=11;od[o+1]=13;od[o+2]=16;od[o+3]=Math.min(255,110+v*145)}else{od[o+3]=0}
+      var on=v*1.25>noise[(p+sh)%n]&&v>.015;   /* dither: probability of a dot = strength */
+      var o=p*4;if(on){od[o]=11;od[o+1]=13;od[o+2]=16;od[o+3]=Math.min(255,30+v*150)}else{od[o+3]=0}
     }
     cx.putImageData(out,0,0);
     cx.fillStyle='#0b0d10';
