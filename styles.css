@@ -1009,6 +1009,7 @@ body.rv .board .stage>img.a,body.rv .board .stage>video.a{clip-path:none!importa
 body.wk-page{background:transparent}
 
 /* ---- mobile ---- */
+body.hs-page .wk{display:none}
 .ax-row .go,.ax-backb,.ax-nextb{display:none}
 @media(max-width:900px){
   .site-head{grid-template-columns:1fr auto;padding:0 20px}
@@ -1022,17 +1023,10 @@ body.wk-page{background:transparent}
   body.ab-page .sheet{background:rgba(0,0,0,.94)}
   body.ab-page .sheet a{color:#fff}body.ab-page .sheet a.on{color:rgba(255,255,255,.5)}
 
-  /* HOME: just the video, full screen */
-  body.hs-page .site-head{color:#fff;mix-blend-mode:difference}
-  body.hs-page .site-head .mark,body.hs-page .site-head .menu-btn{color:#fff}
-  .hs-pair{position:absolute;left:0;top:0;transform:none;width:100%;height:100%;display:block;gap:0}
-  .hs-img{display:none}
-  .hs-img.hs-b{display:block;position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto;transform:none!important}
-  .hs-img.hs-b video{object-fit:cover}
-  .hs-l{position:absolute;left:20px;bottom:64px;z-index:3;color:#fff;text-shadow:0 1px 14px rgba(0,0,0,.45)}
-  .hs-l b,.hs-l i{color:#fff}
-  .hs-page .hs-ct,.hs-page .hs-n{color:#fff}
-
+  /* HOME on phones = the work page layout (the carousel is hidden); Work link is hidden from the menu */
+  body.hs-page .hs{display:none}
+  body.hs-page .wk{display:flex}
+  .sheet a[href="work.html"]{display:none}
   /* WORK: thumbnails on top, tapping one swaps the big box (no scrolling) */
   html:has(body.wk-page),body.wk-page{overflow:hidden;height:100svh}
   .wk{height:100svh;box-sizing:border-box;padding:calc(var(--head) + 6px) 20px 20px;display:flex;flex-direction:column;gap:12px}
