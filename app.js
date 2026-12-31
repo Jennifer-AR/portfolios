@@ -300,10 +300,10 @@ document.querySelectorAll('[data-audio-target]').forEach(b=>{
         e=Math.max(0,1-Math.abs(rr-R)/wd)*Math.max(0,1-age/2.6);m+=e*1.1}
       var v=a[p]*Math.min(1,m);   /* pattern line darkness x ripple strength */
       var on=v*.78>noise[(p+sh)%n]&&v>.02;   /* never fully solid: grey comes from a mix of dark specks and white gaps */   /* dither: probability of a dot = strength */
-      var o=p*4;if(on){od[o]=40;od[o+1]=42;od[o+2]=46;od[o+3]=225   /* fine dark specks -> reads as grey grain */}else{od[o+3]=0}
+      var o=p*4;if(on){od[o]=222;od[o+1]=222;od[o+2]=222;od[o+3]=255   /* fine dark specks -> reads as grey grain */}else{od[o+3]=0}
     }
     cx.putImageData(out,0,0);
-    cx.fillStyle='#2a2c30';
+    cx.fillStyle='#dedede';
     dots.forEach(function(d){d.x+=d.vx;d.y+=d.vy;if(d.x<0||d.x>1)d.vx*=-1;if(d.y<0||d.y>1)d.vy*=-1;cx.globalAlpha=d.a;cx.fillRect(Math.round(d.x*W),Math.round(d.y*H),1,1)});cx.globalAlpha=1;
   }
   requestAnimationFrame(tick);
