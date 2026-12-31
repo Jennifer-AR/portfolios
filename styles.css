@@ -1118,5 +1118,7 @@ body.hs-page .wk{display:none}
   .board .fx-row .th{opacity:1}
   .board .fr-cap{justify-content:center;gap:10px;text-align:center}
   .infobar{display:none!important}
+  .board .stage>img.a,.board .stage>video.a{order:1}
+  .board .stage>.fx-row{order:2}
   .board .stage>.ulabel{font-size:13px;letter-spacing:.14em;text-transform:uppercase;text-align:center;margin-bottom:-14px;width:100%!important}
 }

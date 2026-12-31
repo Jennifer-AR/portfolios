@@ -316,7 +316,7 @@ document.querySelectorAll('[data-audio-target]').forEach(b=>{
   function first(t){t=t.replace(/\s+/g,' ').trim();var m=t.match(/^.*?[.!?](?=\s|$)/);return m?m[0]:t}
   document.querySelectorAll('.board .stage>.fx-sec .stat').forEach(function(e){e.remove()});
   document.querySelectorAll('.board .stage>.fx-sec, .board .stage>.fx-title').forEach(function(sec){
-    sec.querySelectorAll('p.fx-t').forEach(function(p,i){if(i>0){p.remove();return}p.textContent=first(p.textContent)});
+    var hh=sec.querySelector('h2');if(hh&&/reflect/i.test(hh.textContent))return;sec.querySelectorAll('p.fx-t').forEach(function(p,i){if(i>0){p.remove();return}p.textContent=first(p.textContent)});
   });
 })();
 
@@ -331,27 +331,33 @@ document.querySelectorAll('[data-audio-target]').forEach(b=>{
   function src(e){return decodeURI(e.getAttribute('src')||'')}
   function drop(arr){media().forEach(function(e){var s=src(e);if(arr.some(function(k){return s.indexOf(k)>-1}))rm(e)})}
   function keep(arr){media().forEach(function(e){var s=src(e);if(!arr.some(function(k){return s.indexOf(k)>-1}))rm(e)})}
-  if(f==='going-dark'){keep(['gugg.jpg','c2.jpg','motio-poster','final.jpg','Final Going Dark'])}
-  if(f==='phase'){
-    drop(['sitemap','story','ideation-1','ideation-2']);
-    var pc=st.querySelector('.pc');
-    if(pc){var l=document.createElement('div');l.className='a ulabel';l.textContent='User persona';st.insertBefore(l,pc)}
+  var SUM={"going-dark": "Going Dark explores works that present and obscure the body at once, so I studied how the exhibition presented itself: suspenseful, blurred, and built around moments of pause. I pushed four poster directions toward illegibility, slicing letters into bands and fading blackletter into the dark, to mirror how easily marginalized people get overlooked. The rotunda shaped the system, since you never see the whole spiral at once. This project taught me that a designer shouldn't let the viewer be lazy. The versions that worked gave people a path and asked them to do a little work to follow it.", "phase": "Phase began with a question from my own experience: why do motivated students still feel lost about internships, money, and life after graduation? After reviewing job-search anxiety and access data and comparing existing career apps, I found students hear “network, get experience, have a plan” without knowing the realistic steps. I designed a website and app that bring students in with relatable quotes, then break the overwhelming question of what comes after college into small, doable steps. Next time I’d design both devices at once so their visual systems feel more unified.", "overthefence": "Over the Fence is an editorial book about how the American suburb was sold as the ideal life and how far that image was from reality. I began with Ebenezer Howard’s Garden City diagrams, then narrowed my research to one source per section, from suburban histories and 1950s advertising to Bill Owens’s photography and contemporary artists. Instead of imitating period magazines, I relied on photography to build my own visual style across six sections. My professor praised the research and grid, so next time I’d keep the scope tighter and iterate more within the system.", "staticpulse": "Static Pulse Agency is built around the dance marathons of the 1920s and ’30s, where couples danced for weeks during the Depression while promoters sold their exhaustion as entertainment. “Static” is how delirious dancers look from the outside, pixelated and seemingly still but constantly moving, and “pulse” is the repetition and short bursts of energy. I made a logo system, then a promotional teaser and a billboard that grabs attention without sound. This project taught me to keep the audience and purpose in view, because I almost got lost in my own ideas.", "counterpoint": "Counterpoint is a furniture brand centered on lasting relationships between objects, makers, and the people who live with them. After studying competitors from niche studios to DTC sites, I found furniture no longer feels like an extension of someone’s taste, so I built a warm, collaborative identity around a modular wordmark and tested it through rounds of deliverables. My research and concept were strong, but early visuals leaned on borrowed editorial imagery and read like a moodboard. Rebuilding around concrete assets taught me to put clarity, product, and consistency ahead of my visual preferences.", "ethics": "Ethics of Admiration pairs two texts in one book. After studying Emigre’s layered, overlapping type, I planned to print on vellum to carry themes of fragility and distortion. Giving each text its own grid got messy and hid the contrast I wanted, so I switched to one shared grid and let type separate the voices: sharp, condensed faces for Monstrous Men and a softer serif with cursive for The Necklace. This project taught me how far I can push type before it stops being readable, and that holding back often works better."};
+  if(SUM[f]){
+    var secs=st.querySelectorAll(':scope>.fx-sec');var first=secs[0];
+    var d=document.createElement('div');d.className='a fx-sec';d.innerHTML='<p class="fx-t"></p>';d.firstChild.textContent=SUM[f];
+    if(first)st.insertBefore(d,first);else st.appendChild(d);
+    secs.forEach(rm);
   }
-  if(f==='overthefence'){drop(['wire1','wire2','spreads'])}
+  if(f==='going-dark'){keep(['gugg.jpg','final.jpg','Final Going Dark'])}
+  if(f==='phase'){
+    keep(['phase-final-web','phase-mobile-crop']);
+    st.querySelectorAll('.pc').forEach(rm);
+  }
+  if(f==='overthefence'){keep(['final-book'])}
   if(f==='staticpulse'){
     var v1=document.getElementById('logoV');rm(v1);
     keep(['research.jpg','logo-final','teaser','billboard']);
   }
   if(f==='counterpoint'){
-    drop(['logoiter','round1','round2','poster-1','poster-2','poster-3']);
-    document.querySelectorAll('.fx-car2 .side').forEach(rm);
+    drop(['round1','round2','poster-1','poster-2','poster-3']);
+    rm(document.getElementById('car2'));
     document.querySelectorAll('img[src*="counterpoint/fig/"]').forEach(function(im){
       var s=im.getAttribute('src');if(/_t\.jpg$/.test(s))return;
       im.setAttribute('src',s.replace('counterpoint/fig/','counterpoint/fig/m/'));im.loading='lazy';
     });
   }
   if(f==='ethics'){
-    media().filter(function(e){return e.tagName==='IMG'}).forEach(rm);
+    media().filter(function(e){return e.tagName==='IMG'||src(e).indexOf('first-edition')>-1}).forEach(rm);
     rm(document.getElementById('car'));
   }
 })();
