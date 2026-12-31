@@ -361,6 +361,18 @@ document.querySelectorAll('[data-audio-target]').forEach(b=>{
     media().filter(function(e){return e.tagName==='IMG'||src(e).indexOf('first-edition')>-1}).forEach(rm);
     rm(document.getElementById('car'));
   }
+  /* videos: show a first frame and play when scrolled into view (the desktop observer is tied to the sideways board) */
+  var vids=[].slice.call(st.querySelectorAll('video'));
+  vids.forEach(function(v){
+    v.muted=true;v.defaultMuted=true;v.loop=true;v.setAttribute('playsinline','');v.setAttribute('webkit-playsinline','');v.preload='auto';
+    var s=v.getAttribute('src');if(s&&s.indexOf('#t=')<0)v.setAttribute('src',s+'#t=0.1');
+    v.addEventListener('click',function(){if(v.paused){var p=v.play();if(p&&p.catch)p.catch(function(){})}else v.pause()});
+  });
+  function go(v,on){if(on){var p=v.play();if(p&&p.catch)p.catch(function(){})}else v.pause()}
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){go(e.target,e.isIntersecting)})},{threshold:.2});
+    vids.forEach(function(v){io.observe(v)});
+  }else vids.forEach(function(v){go(v,true)});
 })();
 
 /* DARK MODE toggle (desktop) */
