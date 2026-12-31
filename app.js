@@ -308,3 +308,14 @@ document.querySelectorAll('[data-audio-target]').forEach(b=>{
   }
   requestAnimationFrame(tick);
 })();
+
+
+/* CASE STUDIES on phones: keep the point only — one sentence per section, no iteration notes */
+(function(){
+  if(!document.body.classList.contains('board-page')||innerWidth>700)return;
+  function first(t){t=t.replace(/\s+/g,' ').trim();var m=t.match(/^.*?[.!?](?=\s|$)/);return m?m[0]:t}
+  document.querySelectorAll('.board .stage>.fx-sec .stat').forEach(function(e){e.remove()});
+  document.querySelectorAll('.board .stage>.fx-sec, .board .stage>.fx-title').forEach(function(sec){
+    sec.querySelectorAll('p.fx-t').forEach(function(p,i){if(i>0){p.remove();return}p.textContent=first(p.textContent)});
+  });
+})();
