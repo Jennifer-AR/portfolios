@@ -320,59 +320,31 @@ document.querySelectorAll('[data-audio-target]').forEach(b=>{
   });
 })();
 
-/* CASE STUDIES on phones: media filter, labels, lighter images */
+/* MOBILE CASE STUDIES: rebuilt single-column layouts */
 (function(){
   if(!document.body.classList.contains('board-page')||innerWidth>700)return;
   var f=(location.pathname.split('/').pop()||'').replace('.html','');
-  var st=document.querySelector('.board .stage');if(!st)return;
-  var ib=document.querySelector('.infobar');if(ib)ib.remove();
-  function rm(e){if(e&&e.parentNode)e.parentNode.removeChild(e)}
-  function media(){return [].slice.call(st.querySelectorAll(':scope>img,:scope>video'))}
-  function src(e){return decodeURI(e.getAttribute('src')||'')}
-  function drop(arr){media().forEach(function(e){var s=src(e);if(arr.some(function(k){return s.indexOf(k)>-1}))rm(e)})}
-  function keep(arr){media().forEach(function(e){var s=src(e);if(!arr.some(function(k){return s.indexOf(k)>-1}))rm(e)})}
-  var SUM={"going-dark": "Going Dark explores works that present and obscure the body at once, so I studied how the exhibition presented itself: suspenseful, blurred, and built around moments of pause. I pushed four poster directions toward illegibility, slicing letters into bands and fading blackletter into the dark, to mirror how easily marginalized people get overlooked. The rotunda shaped the system, since you never see the whole spiral at once. This project taught me that a designer shouldn't let the viewer be lazy. The versions that worked gave people a path and asked them to do a little work to follow it.", "phase": "Phase began with a question from my own experience: why do motivated students still feel lost about internships, money, and life after graduation? After reviewing job-search anxiety and access data and comparing existing career apps, I found students hear “network, get experience, have a plan” without knowing the realistic steps. I designed a website and app that bring students in with relatable quotes, then break the overwhelming question of what comes after college into small, doable steps. Next time I’d design both devices at once so their visual systems feel more unified.", "overthefence": "Over the Fence is an editorial book about how the American suburb was sold as the ideal life and how far that image was from reality. I began with Ebenezer Howard’s Garden City diagrams, then narrowed my research to one source per section, from suburban histories and 1950s advertising to Bill Owens’s photography and contemporary artists. Instead of imitating period magazines, I relied on photography to build my own visual style across six sections. My professor praised the research and grid, so next time I’d keep the scope tighter and iterate more within the system.", "staticpulse": "Static Pulse Agency is built around the dance marathons of the 1920s and ’30s, where couples danced for weeks during the Depression while promoters sold their exhaustion as entertainment. “Static” is how delirious dancers look from the outside, pixelated and seemingly still but constantly moving, and “pulse” is the repetition and short bursts of energy. I made a logo system, then a promotional teaser and a billboard that grabs attention without sound. This project taught me to keep the audience and purpose in view, because I almost got lost in my own ideas.", "counterpoint": "Counterpoint is a furniture brand centered on lasting relationships between objects, makers, and the people who live with them. After studying competitors from niche studios to DTC sites, I found furniture no longer feels like an extension of someone’s taste, so I built a warm, collaborative identity around a modular wordmark and tested it through rounds of deliverables. My research and concept were strong, but early visuals leaned on borrowed editorial imagery and read like a moodboard. Rebuilding around concrete assets taught me to put clarity, product, and consistency ahead of my visual preferences.", "ethics": "Ethics of Admiration pairs two texts in one book. After studying Emigre’s layered, overlapping type, I planned to print on vellum to carry themes of fragility and distortion. Giving each text its own grid got messy and hid the contrast I wanted, so I switched to one shared grid and let type separate the voices: sharp, condensed faces for Monstrous Men and a softer serif with cursive for The Necklace. This project taught me how far I can push type before it stops being readable, and that holding back often works better."};
-  if(SUM[f]){
-    var secs=st.querySelectorAll(':scope>.fx-sec');var first=secs[0];
-    var d=document.createElement('div');d.className='a fx-sec';d.innerHTML='<p class="fx-t"></p>';d.firstChild.textContent=SUM[f];
-    if(first)st.insertBefore(d,first);else st.appendChild(d);
-    secs.forEach(rm);
-  }
-  if(f==='going-dark'){keep(['gugg.jpg','final.jpg','Final Going Dark'])}
-  if(f==='phase'){
-    keep(['phase-final-web','phase-mobile-crop']);
-    st.querySelectorAll('.pc').forEach(rm);
-  }
-  if(f==='overthefence'){keep(['final-book'])}
-  if(f==='staticpulse'){
-    var v1=document.getElementById('logoV');rm(v1);
-    keep(['research.jpg','logo-final','teaser','billboard']);
-  }
-  if(f==='counterpoint'){
-    drop(['logoiter','finallogo','round1','round2','final.jpg','f4.jpg','f5.jpg','f6.jpg','poster-1','poster-2','poster-3']);
-    rm(document.getElementById('car2'));
-    var anchor=media()[0];
-    ['logos','finals'].forEach(function(n){
-      var im=document.createElement('img');im.className='a';im.alt='Counterpoint';im.loading='lazy';
-      im.src='./counterpoint/fig/m/'+n+'.png';st.insertBefore(im,anchor||null);
-    });
-  }
-  if(f==='ethics'){
-    media().filter(function(e){return e.tagName==='IMG'||src(e).indexOf('first-edition')>-1}).forEach(rm);
-    rm(document.getElementById('car'));
-  }
-  /* videos: show a first frame and play when scrolled into view (the desktop observer is tied to the sideways board) */
-  var vids=[].slice.call(st.querySelectorAll('video'));
-  vids.forEach(function(v){
-    v.muted=true;v.defaultMuted=true;v.loop=true;v.setAttribute('playsinline','');v.setAttribute('webkit-playsinline','');v.preload='auto';
-    var s=v.getAttribute('src');if(s&&s.indexOf('#t=')<0)v.setAttribute('src',s+'#t=0.1');
-    v.addEventListener('click',function(){if(v.paused){var p=v.play();if(p&&p.catch)p.catch(function(){})}else v.pause()});
+  var CS={"going-dark": {"title": "Going Dark", "tags": ["school 5 weeks", "poster & motion design"], "desc": "A poster and motion teaser for Guggenheim's Going Dark: The Contemporary Figure at the Edge of Visibility, centered around erasure.", "blocks": [["i", "gd-a"], ["t", "It was showcased in 2023–24 which arrived amid heightened debates around <b>surveillance, social media exposure, racial justice, and the politics of visibility.</b>"], ["i", "gd-b"], ["t", "The rotunda shaped the system. You never see the whole spiral at once, so the type shouldn't be fully readable from one angle."], ["t", "This project taught me that a designer shouldn't let the viewer be lazy. Striving for a perfect, one-size-fits-all layout is the easy way out. My early iterations had everything visible, but the endless repetition and overload meant nobody knew where to look. The versions that worked gave the viewer a path, and asked them to do a little work to follow it."], ["v", "gd-c"], ["i", "gd-d"], ["v", "gd-e"]], "media": {"gd-a": {"src": "./mob/gd-a.jpg", "w": 92.6, "ar": 1.5049}, "gd-b": {"src": "./mob/gd-b.jpg", "w": 92.6, "ar": 2.1821}, "gd-c": {"src": "./mob/gd-c.jpg", "w": 75.7, "ar": 0.6991, "vid": "./going%20dark/motio-poster.mov"}, "gd-d": {"src": "./mob/gd-d.jpg", "w": 76.0, "ar": 0.7088}, "gd-e": {"src": "./mob/gd-e.jpg", "w": 75.8, "ar": 0.5634, "vid": "./going%20dark/Final%20Going%20Dark.mp4"}}}, "ethics": {"title": "Ethics of Admiration", "tags": ["school 5 weeks", "editorial design"], "desc": "Ethics of Admiration Typography II editorial book project that pairs Claire Dederer’s essay on “Monstrous Men” with Maupassant’s The Necklace to explore how admiration, guilt, and desire overlap.", "blocks": [["v", "eth-1"], ["v", "eth-2"], ["t", "This project taught me how far I can push type before it stops being readable, and that holding back often works better. Next time I'd test the type-as-image earlier."], ["i", "eth-3"], ["i", "eth-4"]], "media": {"eth-1": {"src": "./mob/eth-1.jpg", "w": 92.5, "ar": 1.7721, "vid": "./ethics/first-edition.mov"}, "eth-2": {"src": "./mob/eth-2.jpg", "w": 92.0, "ar": 1.8027, "vid": "./ethics/second-edition.mov"}, "eth-3": {"src": "./mob/eth-3.jpg", "w": 90.2, "ar": 1.9366}, "eth-4": {"src": "./mob/eth-4.jpg", "w": 90.1, "ar": 1.818}}}, "phase": {"title": "Phase", "tags": ["school 5 weeks", "web design"], "desc": "Career readiness website and app that helps students achieve their goals and gain clarity on what they want to do in the future.", "blocks": [["h", "User persona"], ["i", "ph-persona"], ["t", "I started from my own experience and asked: why do motivated students still feel lost about internships, money, and life after graduation. After research I realized students hear “network, get experience, have a plan” but don’t know realistic steps to achieve it."], ["v", "ph-v1"], ["v", "ph-v2"], ["t", "This project taught me how to take an overwhelming question, 'What do I do after college?', and break it into small steps that feel doable instead of paralyzing. Designing for two devices also sharpened how I think about hierarchy and pacing. I'm proud of what I built, because it's what I wish I'd had as a student."]], "media": {"ph-persona": {"src": "./mob/ph-persona.jpg", "w": 84.5, "ar": 1.2458}, "ph-v1": {"src": "./mob/ph-v1.jpg", "w": 83.6, "ar": 1.103, "vid": "./phase/phase-final-web.mp4"}, "ph-v2": {"src": "./mob/ph-v2.jpg", "w": 88.5, "ar": 0.4642, "vid": "./phase/phase-mobile-crop.mp4"}}}, "overthefence": {"title": "Over the Fence", "tags": ["editorial design", "school 5 weeks"], "row": 1, "desc": "Over the Fence is about the American suburb, built around the idea that the grass is always greener on the other side. It moves from the first suburbs to 1950s advertising, sociology, documentary photography and the present to show how the suburb was built and sold.", "blocks": [["i", "of-1"], ["t", "I started with something satirical. However, as the research grew, I realized the facts were strong enough without a punchline, so the book became more informational."], ["i", "of-2"], ["t", "This was one of the most intense projects I've done. Collage and image manipulation are my strength, so editing over 100 photos was exhausting but rewarding."], ["v", "of-3"], ["t", "The final book has six sections. The Other Side covers how the suburb began, from the first settlements outside cities to the writers who shaped the American home. Over the Fence uses aerial photos to show farmland turned into tract housing, from the postwar boom to today. Populuxe looks at how 1950s advertising sold the suburban lifestyle. Bill Owens's Suburbia shows the people who actually lived there, in their own words. The Myth of Suburbia follows Bennett Berger's study of whether moving to the suburbs really changed how people lived. Suburbia of the Present ends with contemporary artists who look back at the suburb's image."]], "media": {"of-1": {"src": "./mob/of-1.jpg", "w": 86.4, "ar": 1.3881}, "of-2": {"src": "./mob/of-2.jpg", "w": 90.5, "ar": 0.423}, "of-3": {"src": "./mob/of-3.jpg", "w": 91.7, "ar": 2.283, "vid": "./overthefence/final-book-c.mp4"}}}, "staticpulse": {"title": "Static Pulse", "tags": ["school 6 weeks", "motion graphics"], "desc": "Static Pulse Agency is a brand and motion identity based on the dance marathons of the 1920s and '30s, told from the side of the promoters who profited from them.", "blocks": [["i", "sp-1"], ["t", "I chose Static Pulse Agency because the agencies and organizers were the only ones who really benefited, taking advantage of the dancers' desperation. After 20 hours or more, dancers fell into delirium. \"Static\" is how that looks from the outside: pixelated and seemingly still, but constantly moving. \"Pulse\" is the repetition and short bursts of energy."], ["v", "sp-2"], ["v", "sp-3"], ["v", "sp-4"], ["t", "This project taught me how important it is to consider the audience of your work and what you want it to communicate. I was so enraptured by my many ideas that I got lost in the design and lost sight of the purpose."], ["v", "sp-5"], ["v", "sp-6"]], "media": {"sp-1": {"src": "./mob/sp-1.jpg", "w": 89.8, "ar": 2.4916}, "sp-2": {"src": "./mob/sp-2.jpg", "w": 90.0, "ar": 1.7865, "vid": "./staticpulse/pixels.mp4"}, "sp-3": {"src": "./mob/sp-3.jpg", "w": 90.1, "ar": 1.7799, "vid": "./staticpulse/static.mp4"}, "sp-4": {"src": "./mob/sp-4.jpg", "w": 89.8, "ar": 1.782, "vid": "./staticpulse/motion_3_2.mp4"}, "sp-5": {"src": "./mob/sp-5.jpg", "w": 89.8, "ar": 2.556, "vid": "./staticpulse/logo-final.mp4"}, "sp-6": {"src": "./mob/sp-6.jpg", "w": 90.3, "ar": 0.5639, "vid": "./staticpulse/billboard.mp4"}}}, "counterpoint": {"title": "Counterpoint", "tags": ["brand identity", "school 5 weeks"], "row": 1, "desc": "Counterpoint is a furniture brand centered on lasting relationships between objects, makers, and the people who live with them.", "blocks": [["i", "cp-logos"], ["t", "I created multiple logos because of the idea of modularity."], ["t", "My research, process, and concept were strong, but the visuals didn't match them. Early on I leaned too hard on imagery, that unintentionally looked like a moodboard instead of a furniture brand with real products. Rebuilding the system around concrete assets taught me to put clarity, product, and consistency ahead of my visual preferences."], ["i", "cp-finals"]], "media": {"cp-logos": {"src": "./counterpoint/fig/m/logos.png", "w": 100, "ar": 0.4602510460251046}, "cp-finals": {"src": "./counterpoint/fig/m/finals.png", "w": 100, "ar": 0.38495188101487315}}}};
+  var D=CS[f],st=document.querySelector('.board .stage');if(!D||!st)return;
+  var ib=document.querySelector('.infobar');if(ib&&ib.parentNode)ib.parentNode.removeChild(ib);
+  var m=document.createElement('main');m.className='mcs';
+  var h='<div class="mc-tags'+(D.row?' row':'')+'">'+D.tags.map(function(t){return '<span>'+t+'</span>'}).join('')+'</div><h1 class="mc-title">'+D.title+'</h1><p class="mc-t">'+D.desc+'</p>';
+  D.blocks.forEach(function(b){
+    if(b[0]==='t')h+='<p class="mc-t">'+b[1]+'</p>';
+    else if(b[0]==='h')h+='<h2 class="mc-h">'+b[1]+'</h2>';
+    else{var x=D.media[b[1]];if(!x)return;
+      var w='style="width:'+x.w+'%"';
+      if(b[0]==='v'&&x.vid)h+='<video class="mc-m" '+w+' src="'+x.vid+'#t=0.1" poster="'+x.src+'" muted loop playsinline preload="metadata"></video>';
+      else h+='<img class="mc-m" '+w+' src="'+x.src+'" alt="" loading="lazy">';}
   });
+  m.innerHTML=h;
+  [].slice.call(st.children).forEach(function(e){if(!e.classList.contains('fx-row'))e.style.display='none'});
+  st.insertBefore(m,st.firstChild);
+  var vids=[].slice.call(m.querySelectorAll('video'));
+  vids.forEach(function(v){v.muted=true;v.addEventListener('click',function(){if(v.paused){var p=v.play();if(p&&p.catch)p.catch(function(){})}else v.pause()})});
   function go(v,on){if(on){var p=v.play();if(p&&p.catch)p.catch(function(){})}else v.pause()}
-  if('IntersectionObserver' in window){
-    var io=new IntersectionObserver(function(es){es.forEach(function(e){go(e.target,e.isIntersecting)})},{threshold:.2});
-    vids.forEach(function(v){io.observe(v)});
-  }else vids.forEach(function(v){go(v,true)});
+  if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){go(e.target,e.isIntersecting)})},{threshold:.2});vids.forEach(function(v){io.observe(v)})}
+  else vids.forEach(function(v){go(v,true)});
 })();
 
 /* DARK MODE toggle (desktop) */
