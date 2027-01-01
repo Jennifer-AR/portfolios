@@ -1138,6 +1138,9 @@ body.hs-page .wk{display:none}
   .mcs .mc-h{font-family:'New Eddy','Norman',Georgia,serif;font-weight:400;font-size:clamp(34px,11vw,52px);line-height:1;text-transform:uppercase;margin:6px 0 -10px;text-align:center}
   .mcs .mc-t{font-size:13px;line-height:1.5;margin:0;max-width:340px;text-align:center!important;hyphens:none;-webkit-hyphens:none}
   .mcs .mc-t b{font-weight:600}
+  .mcs .mc-pair{display:flex;margin:0 auto;max-width:100%}
+  .mcs .mc-pair img{flex:0 0 38%;width:38%;height:100%;object-fit:cover}
+  .mcs .mc-pair video{flex:1 1 0;min-width:0;width:auto!important;height:100%;object-fit:cover;aspect-ratio:auto!important}
   .mcs .mc-m{display:block;height:auto;max-width:100%;margin:0 auto}
   .mcs .mc-end .wk-cap{align-items:baseline}
   .mcs .mc-end .wk-cap b{font-weight:400}
