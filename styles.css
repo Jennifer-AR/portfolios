@@ -1143,9 +1143,9 @@ body.hs-page .wk{display:none}
   .mcs .mc-pair{display:flex;margin:0 auto;max-width:100%}
   .mcs .mc-pair img{flex:0 0 38%;width:38%;height:100%;object-fit:cover}
   .mcs .mc-pair video{flex:1 1 0;min-width:0;width:auto!important;height:100%;object-fit:cover;aspect-ratio:auto!important}
-  .mcs .mc-pair.two{align-items:center;gap:4%;aspect-ratio:auto!important}
-  .mcs .mc-pair.two img{flex:1 1 0;min-width:0;width:auto!important;height:auto;align-self:stretch;object-fit:contain;aspect-ratio:auto!important}
-  .mcs .mc-pair.two video{flex:0 0 56%;width:56%!important;height:auto;aspect-ratio:1440/1218!important;object-fit:cover}
+  .mcs .mc-pair.two{align-items:stretch;justify-content:space-between;gap:0;aspect-ratio:2/1!important}
+  .mcs .mc-pair.two img{flex:none;height:100%;width:auto!important;aspect-ratio:352/590!important;object-fit:cover}
+  .mcs .mc-pair.two video{flex:none;height:100%;width:auto!important;aspect-ratio:1440/1218!important;object-fit:cover}
   .mcs .mc-hint{margin:0 0 -22px;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
   .mcs .mc-m{display:block;height:auto;max-width:100%;margin:0 auto}
   .mcs .mc-end .wk-cap{align-items:baseline}
