@@ -1006,6 +1006,8 @@ body.rv .board .stage>img.a,body.rv .board .stage>video.a{clip-path:none!importa
 body.wk-page{background:transparent}
 
 
+@media(min-width:901px){.site-head nav a[href^="mailto:"]{display:none}}
+
 .themesw{display:inline-flex;align-items:center;gap:14px;margin-left:6px}
 .themesw button{display:block;width:18px;height:18px;padding:0;opacity:.38;transition:opacity .3s;color:var(--ink)}
 .themesw button.on{opacity:1}
@@ -1141,6 +1143,9 @@ body.hs-page .wk{display:none}
   .mcs .mc-pair{display:flex;margin:0 auto;max-width:100%}
   .mcs .mc-pair img{flex:0 0 38%;width:38%;height:100%;object-fit:cover}
   .mcs .mc-pair video{flex:1 1 0;min-width:0;width:auto!important;height:100%;object-fit:cover;aspect-ratio:auto!important}
+  .mcs .mc-pair.two{justify-content:space-between;aspect-ratio:auto!important;gap:8%}
+  .mcs .mc-pair.two video,.mcs .mc-pair.two img{flex:0 0 46%;width:46%!important;height:auto;aspect-ratio:352/590!important;object-fit:cover}
+  .mcs .mc-hint{margin:0 0 -22px;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
   .mcs .mc-m{display:block;height:auto;max-width:100%;margin:0 auto}
   .mcs .mc-end .wk-cap{align-items:baseline}
   .mcs .mc-end .wk-cap b{font-weight:400}
