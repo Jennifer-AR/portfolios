@@ -1139,10 +1139,12 @@ body.hs-page .wk{display:none}
   .mcs .mc-t{font-size:13px;line-height:1.5;margin:0;max-width:340px;text-align:center!important;hyphens:none;-webkit-hyphens:none}
   .mcs .mc-t b{font-weight:600}
   .mcs .mc-m{display:block;height:auto;max-width:100%;margin:0 auto}
-  .board .fx-row.has .th{opacity:.4}
-  .board .fx-row.has .th.sel{opacity:1;outline:1px solid var(--ink);outline-offset:3px}
-  .mc-next{display:inline-block;margin:22px auto 0;padding:13px 34px;border:1px solid var(--ink);font-size:11px;letter-spacing:.16em;text-transform:uppercase;text-align:center}
-  .board .stage .fx-row{text-align:center}
+  .mcs .mc-end .wk-cap{align-items:baseline}
+  .mcs .mc-end .wk-cap b{font-weight:400}
+  .mc-next{text-decoration:underline;text-underline-offset:3px;color:var(--ink)}
+  .mcs .mc-end{width:100%;margin-top:6px}
+  .mcs .mc-end .wk-th{gap:8px}
+  .mcs .mc-end .wk-cap{margin-top:10px}
   .infobar{display:none!important}
   .board .stage>img.a,.board .stage>video.a{order:1}
   .board .stage>.fx-row{order:2}
